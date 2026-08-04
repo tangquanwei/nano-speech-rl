@@ -1,6 +1,6 @@
 # nano-speech-rl
 
-![assert/nano-speech-rl.png](https://github.com/tangquanwei/nano-speech-rl)
+![assert/nano-speech-rl.png](assert/nano-speech-rl.png)
 
 **最小可用的 Speech LLM 强化学习框架** —— 基于 [Qwen3-ASR-0.6B](https://modelscope.cn/models/Qwen/Qwen3-ASR-0.6B)，在 Ascend NPU / CUDA / CPU 上自适应运行，用序列级 reward（CER/WER、hotword F1）直接优化不可微的语音识别指标。
 
