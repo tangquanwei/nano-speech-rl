@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nano-speech-rl"
+version = "0.1.0"
+description = "最小可用的 Speech LLM 强化学习框架：基于 Qwen3-ASR-0.6B 的序列级 RL（REINFORCE/PPO/GRPO 式组内 advantage），Ascend NPU / CUDA / CPU 自适应"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # torch / torch_npu 需按硬件环境单独安装（Ascend 定制 wheel），此处不声明
+    "transformers==4.57.6",   # 锁死：qwen-asr 依赖此版本，5.x 权重 key 不匹配
+    "qwen-asr>=0.0.6",        # Qwen3-ASR 官方推理包（自带 qwen3_asr modeling）
+    "soundfile>=0.12",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["speech_rl*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

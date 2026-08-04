@@ -1,0 +1,75 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# 测试 / 类型检查 / 覆盖率
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# 打包与文档
+*.manifest
+*.spec
+docs/_build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# ---------- 系统 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 本项目 ----------
+# 软连接：模型与数据（指向项目外的大文件目录，不入库）
+models
+data
+
+# 训练输出
+runs/
+
+# 本地探测/临时文件
+probe_*.py
+
+# NPU
+fusion_result.json
