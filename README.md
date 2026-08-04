@@ -173,7 +173,7 @@ python scripts/filter_hard_samples.py --predictions runs/eval_train60k.jsonl \
 - **P2** 数字 ITN、长度惩罚、hallucination 惩罚、语义 reward
 - **P3** 多卡分布式 rollout、vLLM 加速采样、全量 66 万条训练
 
-详见 [TODO.md](TODO.md)。
+详见 [TODO.md](docs/TODO.md)。
 
 ## 致谢
 
