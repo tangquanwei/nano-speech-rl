@@ -36,9 +36,9 @@ WER/CER 是离散编辑距离，**不可微**，无法直接反向传播。但 p
 ```mermaid
 flowchart LR
     A[音频批次] --> B[Sampler<br/>group rollout<br/>每条语音采 G 个候选]
-    B --> C[Reward<br/>1 - min(CER,1)<br/>+ hotword F1]
+    B --> C["Reward<br/>1 - min(CER,1)<br/>+ hotword F1"]
     C --> D[组内标准化<br/>advantage]
-    D --> E[Policy.score<br/>重算生成 token logprob]
+    D --> E["Policy.score<br/>重算生成 token logprob"]
     E --> F[REINFORCE / PPO<br/>+ 0.1·SFT + 0.01·KL]
     F --> G[参数更新]
     G -.-> B
