@@ -208,5 +208,11 @@ class SpeechPolicy:
         return [p for p in self.model.parameters() if p.requires_grad]
 
     def save(self, path: str) -> None:
-        self.model.save_pretrained(path)
+        generation_config = self.model.generation_config
+        temperature = generation_config.temperature
+        generation_config.temperature = None
+        try:
+            self.model.save_pretrained(path)
+        finally:
+            generation_config.temperature = temperature
         self.processor.save_pretrained(path)
